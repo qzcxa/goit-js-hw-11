@@ -3,7 +3,7 @@ import 'glightbox/dist/css/glightbox.min.css';
 
 const gallery = document.querySelector('.gallery');
 const loader = document.querySelector('.loader');
-const lightbox = GLightbox({ selector: '.gallery-link' });
+const lightbox = GLightbox({ selector: '.gallery-link',  loop: true });
 
 export function createGallery(images) {
   const markup = images
