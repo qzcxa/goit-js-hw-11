@@ -9,7 +9,7 @@ export function createGallery(images) {
   const markup = images
     .map(
       image => ` <li class="gallery-item">
-  <a href="${image.largeImageURL}" class="gallery-link" " data-description="${image.tags}">
+  <a href="${image.largeImageURL}" class="gallery-link" data-description="${image.tags}">
     <img src="${image.webformatURL}" alt="${image.tags}" />
   </a>
   <ul class="info">
