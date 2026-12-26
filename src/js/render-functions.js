@@ -3,21 +3,12 @@ import 'glightbox/dist/css/glightbox.min.css';
 
 const gallery = document.querySelector('.gallery');
 const loader = document.querySelector('.loader');
-const lightbox = GLightbox({ selector: '.gallery-link',  loop: true });
+const lightbox = GLightbox({ selector: '.gallery-link', loop: true });
 
-export function appendToGallery(images) {
-  gallery.insertAdjacentHTML('beforeend', buildMarkup(images));
-  lightbox.reload();
-}
-export function replaceGallery(images) {
-  gallery.innerHTML = buildMarkup(images);
-  lightbox.reload();
-}
-
-export function buildMarkup(images) {
+function buildMarkup(images) {
   return images
     .map(
-      image => ` <li class="gallery-item">
+      image => `<li class="gallery-item">
   <a href="${image.largeImageURL}" class="gallery-link" data-description="${image.tags}">
     <img src="${image.webformatURL}" alt="${image.tags}" />
   </a>
@@ -27,17 +18,38 @@ export function buildMarkup(images) {
     <li>Comments ${image.comments}</li>
     <li>Downloads ${image.downloads}</li>
   </ul>
-</li> `
+</li>`
     )
     .join('');
 }
 
-export function clearGallery() {
+function appendToGallery(images) {
+  gallery.insertAdjacentHTML('beforeend', buildMarkup(images));
+  lightbox.reload();
+}
+
+function replaceGallery(images) {
+  gallery.innerHTML = buildMarkup(images);
+  lightbox.reload();
+}
+
+function clearGallery() {
   gallery.innerHTML = '';
 }
-export function showLoader() {
+
+function showLoader() {
   loader.classList.add('is-open');
 }
-export function hideLoader() {
+
+function hideLoader() {
   loader.classList.remove('is-open');
 }
+
+export {
+  appendToGallery,
+  replaceGallery,
+  buildMarkup,
+  clearGallery,
+  showLoader,
+  hideLoader,
+};
