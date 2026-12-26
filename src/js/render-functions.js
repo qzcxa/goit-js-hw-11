@@ -5,8 +5,17 @@ const gallery = document.querySelector('.gallery');
 const loader = document.querySelector('.loader');
 const lightbox = GLightbox({ selector: '.gallery-link',  loop: true });
 
-export function createGallery(images) {
-  const markup = images
+export function appendToGallery(images) {
+  gallery.insertAdjacentHTML('beforeend', buildMarkup(images));
+  lightbox.reload();
+}
+export function replaceGallery(images) {
+  gallery.innerHTML = buildMarkup(images);
+  lightbox.reload();
+}
+
+export function buildMarkup(images) {
+  return images
     .map(
       image => ` <li class="gallery-item">
   <a href="${image.largeImageURL}" class="gallery-link" data-description="${image.tags}">
@@ -21,8 +30,6 @@ export function createGallery(images) {
 </li> `
     )
     .join('');
-  gallery.insertAdjacentHTML('beforeend', markup);
-  lightbox.reload();
 }
 
 export function clearGallery() {

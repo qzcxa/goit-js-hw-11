@@ -3,7 +3,7 @@ import 'izitoast/dist/css/iziToast.min.css';
 import { getImagesByQuery } from './js/pixabay-api';
 import {
   clearGallery,
-  createGallery,
+  replaceGallery,
   showLoader,
   hideLoader,
 } from './js/render-functions';
@@ -17,11 +17,11 @@ form.addEventListener('submit', event => {
   if (query === '') {
     return;
   }
-  clearGallery();
   showLoader();
   getImagesByQuery(query)
     .then(response => {
       if (response.hits.length === 0) {
+        clearGallery();
         iziToast.show({
           color: 'red',
           progressBarColor: 'rgb(4, 173, 235)',
@@ -31,7 +31,7 @@ form.addEventListener('submit', event => {
         });
         return;
       }
-      createGallery(response.hits);
+      replaceGallery(response.hits);
     })
     .catch(error => {
       iziToast.show({
