@@ -18,10 +18,10 @@ form.addEventListener('submit', event => {
     return;
   }
   showLoader();
+  clearGallery();
   getImagesByQuery(query)
     .then(response => {
       if (response.hits.length === 0) {
-        clearGallery();
         iziToast.show({
           color: 'red',
           progressBarColor: 'rgb(4, 173, 235)',
